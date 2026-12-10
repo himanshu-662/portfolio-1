@@ -108,11 +108,11 @@ export default function ScrollyCanvas({ children }) {
   }, [drawFrame, scrollYProgress]);
 
   return (
-    <div ref={containerRef} className="h-[500vh] w-full relative" style={{ background: "#0a0a0a" }}>
+    <div ref={containerRef} className="h-[360vh] sm:h-[500vh] w-full relative" style={{ background: "#050506" }}>
 
       {/* Loading overlay — fades out once first frame is ready */}
       <div
-        className="fixed inset-0 bg-[#0a0a0a] z-50 flex items-center justify-center"
+        className="fixed inset-0 bg-[#050506] z-50 flex items-center justify-center"
         style={{
           opacity: ready ? 0 : 1,
           pointerEvents: ready ? "none" : "all",
@@ -126,17 +126,17 @@ export default function ScrollyCanvas({ children }) {
       </div>
 
       {/* Sticky viewport — the canvas lives here */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
+      <div className="sticky top-0 h-[100svh] sm:h-screen w-full overflow-hidden">
         {/* Canvas — full-screen image sequence */}
         <canvas ref={canvasRef} className="absolute inset-0 w-full h-full block" />
 
         {/* Subtle dark overlay so text is readable — NOT blocking the image */}
-        <div className="absolute inset-0 bg-black/30 pointer-events-none" />
+        <div className="absolute inset-0 bg-black/35 pointer-events-none" />
 
         {/* Bottom fade into next section */}
         <div
-          className="absolute bottom-0 left-0 right-0 h-56 pointer-events-none"
-          style={{ background: "linear-gradient(to top, #0a0a0a 0%, transparent 100%)" }}
+          className="absolute bottom-0 left-0 right-0 h-40 sm:h-56 pointer-events-none"
+          style={{ background: "linear-gradient(to top, #050506 0%, transparent 100%)" }}
         />
       </div>
 

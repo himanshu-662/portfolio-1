@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <title>Himanshu Molkapuri — DMS AI</title>
+  <defs>
+    <linearGradient id="hbridge-grad" x1="88" y1="64" x2="168" y2="166" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#0b0b0e" />
+  <path d="M46 44H80V212H46V44Z" fill="#f4f3ef" />
+  <path d="M176 44H210V212H176V44Z" fill="#f4f3ef" />
+  <path d="M92 72L128 114L164 72V120L128 162L92 120V72Z" fill="url(#hbridge-grad)" />
+  <path d="M110 178H146V212H110V178Z" fill="#34d399" />
+</svg>

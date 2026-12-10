@@ -1,80 +1,117 @@
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
 const STATS = [
-  { value: "20K+", label: "YouTube Subscribers", gradient: "from-red-400 to-rose-600" },
-  { value: "6M+", label: "Global Views", gradient: "from-blue-400 to-indigo-500" },
-  { value: "2K+", label: "Students Mentored", gradient: "from-amber-400 to-orange-500" },
-  { value: "B.Tech", label: "Computer Science • AI & ML", gradient: "from-emerald-400 to-teal-500" },
+  { value: "20K+", label: "YouTube Subscribers", gradient: "from-[#f43f5e] to-[#fb7185]" },
+  { value: "6M+", label: "Global Views", gradient: "from-[#38bdf8] to-[#818cf8]" },
+  { value: "2K+", label: "Students Mentored", gradient: "from-[#f59e0b] to-[#fbbf24]" },
+  { value: "10+", label: "Live Deployments", gradient: "from-[#34d399] to-[#2dd4bf]" },
+];
+
+const MILESTONES = [
+  {
+    num: "01",
+    tag: "MARGAM AI · COMPETITION",
+    title: "2nd Prize Winner – Student Community Presentation Challenge",
+    desc: "Represented Margam AI and pitched its vision as an AI Pre-Counsellor for study-abroad aspirants, validating generative AI workflows with active student communities.",
+    link: "https://ai.yourmargam.com",
+    linkText: "View Margam AI",
+  },
+  {
+    num: "02",
+    tag: "DMS AI EDUTECH · ACADEMIC IMPACT",
+    title: "Mentored 2,000+ Engineering Students",
+    desc: "Provided hands-on academic guidance, technical education, and career-focused support in AI, software development, and core engineering concepts.",
+    link: "https://www.youtube.com/@dmsaiedutech",
+    linkText: "Explore Community",
+  },
 ];
 
 export default function Achievements() {
   return (
-    <section className="relative bg-[#0a0a0a] text-white py-36 px-6 md:px-16 border-t border-white/5 overflow-hidden">
-      {/* Ambient glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-indigo-700/8 blur-[150px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="flex flex-col lg:flex-row gap-20 items-center">
-
-          {/* Stats Grid */}
-          <div className="w-full lg:w-1/2 grid grid-cols-2 gap-4">
-            {STATS.map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="glass rounded-3xl p-8 flex flex-col items-center justify-center text-center aspect-square hover:border-white/15 transition-colors"
-              >
-                <h3 className={`text-3xl sm:text-4xl md:text-5xl font-black bg-gradient-to-br ${stat.gradient} bg-clip-text text-transparent mb-2 tracking-tighter`}>
-                  {stat.value}
-                </h3>
-                <p className="text-white/40 text-xs sm:text-sm font-medium leading-snug">{stat.label}</p>
-              </motion.div>
-            ))}
+    <section
+      id="achievements"
+      className="py-16 sm:py-28 px-4 sm:px-8 relative border-t border-[#f4f3ef]/8"
+    >
+      <div className="max-w-[1160px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          {/* Left Architectural Index Rail */}
+          <div className="lg:col-span-3">
+            <div className="lg:sticky lg:top-28">
+              <p className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#f59e0b] mb-3">
+                05 / Recognition
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#f4f3ef] leading-[1.08]">
+                Milestones.
+              </h2>
+              <p className="text-[14px] text-[#9a9891] mt-4 leading-relaxed">
+                Reach across engineering communities, student mentorship, and AI product competitions.
+              </p>
+            </div>
           </div>
 
-          {/* Text */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:w-1/2"
-          >
-            <p className="text-xs tracking-widest uppercase text-amber-400 font-semibold mb-5">Milestones &amp; Recognition</p>
-            <h2 className="text-5xl md:text-6xl font-black tracking-tighter text-white leading-tight mb-8">
-              Validated Impact &amp;{" "}
-              <span className="gradient-text">Leadership.</span>
-            </h2>
-            <div className="space-y-4 mb-10">
-              <div className="p-4 rounded-2xl border border-white/10 bg-white/[0.02]">
-                <h4 className="text-base font-semibold text-white mb-1">2nd Prize Winner – Student Community Presentation Challenge</h4>
-                <p className="text-sm text-white/50 font-light leading-relaxed">
-                  Represented Margam AI and pitched its vision as an AI Pre-Counsellor for study-abroad aspirants.
-                </p>
-              </div>
-              <div className="p-4 rounded-2xl border border-white/10 bg-white/[0.02]">
-                <h4 className="text-base font-semibold text-white mb-1">Mentored 2,000+ Engineering Students</h4>
-                <p className="text-sm text-white/50 font-light leading-relaxed">
-                  Provided hands-on academic guidance, technical education, and career-focused support in AI, software development, and core engineering concepts.
-                </p>
-              </div>
+          {/* Right Content Column */}
+          <div className="lg:col-span-9 space-y-10">
+            {/* 4-Column Metric Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              {STATS.map((stat, i) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.06 }}
+                  className="p-5 bg-[#0b0b0e] border border-[#f4f3ef]/10 rounded-2xl flex flex-col justify-between min-h-[112px]"
+                >
+                  <h3 className={`font-display text-3xl sm:text-4xl font-extrabold bg-gradient-to-br ${stat.gradient} bg-clip-text text-transparent tracking-tight`}>
+                    {stat.value}
+                  </h3>
+                  <p className="font-mono-tech text-[10px] text-[#9a9891] uppercase tracking-wider mt-2">
+                    {stat.label}
+                  </p>
+                </motion.div>
+              ))}
             </div>
 
-            <a
-              href="https://www.youtube.com/@dmsaiedutech"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full border border-white/10 bg-white/5 text-white text-sm font-semibold hover:bg-white/10 hover:border-white/20 transition-all duration-300"
-            >
-              <svg className="w-5 h-5 text-red-500" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
-              </svg>
-              View YouTube Channel
-            </a>
-          </motion.div>
+            {/* Numbered Editorial Milestones */}
+            <div className="divide-y divide-[#f4f3ef]/10 border-y border-[#f4f3ef]/10">
+              {MILESTONES.map((item) => (
+                <motion.div
+                  key={item.num}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4 }}
+                  className="py-7 flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-8"
+                >
+                  <span className="font-mono-tech text-[13px] text-[#f59e0b] shrink-0 sm:pt-1">
+                    {item.num}
+                  </span>
+
+                  <div className="flex-1">
+                    <p className="font-mono-tech text-[10px] text-[#9a9891] uppercase tracking-[0.16em] mb-1.5">
+                      {item.tag}
+                    </p>
+                    <h4 className="font-display text-lg sm:text-xl font-bold text-[#f4f3ef] tracking-tight leading-snug mb-2">
+                      {item.title}
+                    </h4>
+                    <p className="text-[14px] text-[#9a9891] leading-relaxed mb-4">
+                      {item.desc}
+                    </p>
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-[#f4f3ef] hover:text-[#f59e0b] transition-colors"
+                    >
+                      <span>{item.linkText}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

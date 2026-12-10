@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Play } from "lucide-react";
+import { Play, ArrowUpRight } from "lucide-react";
 
 const VIDEOS = [
   {
@@ -30,136 +30,133 @@ export default function YoutubeHighlight() {
   return (
     <section
       id="youtube"
-      className="relative bg-[#0a0a0a] text-white py-36 px-6 md:px-16 border-t border-white/5 overflow-hidden"
+      className="py-16 sm:py-28 px-4 sm:px-8 relative border-t border-[#f4f3ef]/8"
     >
-      {/* Red ambient glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-red-700/10 blur-[140px] pointer-events-none" />
+      <div className="max-w-[1160px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          {/* Left Architectural Index Rail */}
+          <div className="lg:col-span-3">
+            <div className="lg:sticky lg:top-28">
+              <p className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#f43f5e] mb-3">
+                04 / DMS AI Broadcast
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#f4f3ef] leading-[1.08]">
+                Community <br className="hidden lg:block" />
+                &amp; Media.
+              </h2>
+              <p className="text-[14px] text-[#9a9891] mt-4 leading-relaxed">
+                Demystifying core engineering, machine learning, and AI automation for thousands of students.
+              </p>
+              <p className="font-mono-tech text-[11px] text-[#f43f5e] mt-4 uppercase tracking-wider">
+                Content Creator &amp; Educator · Sep 2023 – Present
+              </p>
+            </div>
+          </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="flex flex-col lg:flex-row gap-16 items-center">
-
-          {/* Left: Channel Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:w-[42%]"
-          >
-            {/* Channel Badge */}
-            <div className="flex items-center gap-4 mb-8">
-              <div className="w-14 h-14 rounded-2xl bg-red-600 flex items-center justify-center shadow-[0_0_30px_rgba(220,38,38,0.4)] shrink-0">
-                <svg className="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
-                </svg>
+          {/* Right Content Column */}
+          <div className="lg:col-span-9 space-y-8">
+            {/* Channel Banner */}
+            <div className="p-5 sm:p-6 bg-[#0b0b0e] border border-[#f4f3ef]/12 rounded-2xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-[#dc2626] flex items-center justify-center text-white shrink-0 shadow-[0_0_24px_rgba(220,38,38,0.3)]">
+                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                  </svg>
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-display text-lg font-bold text-[#f4f3ef] tracking-tight">
+                      dms ai edu tech
+                    </h3>
+                    <span className="font-mono-tech text-[10px] text-[#9a9891] border border-[#f4f3ef]/12 px-2 py-0.5 rounded-full">
+                      Self-directed · Sep 2023 – Present
+                    </span>
+                  </div>
+                  <p className="font-mono-tech text-[11px] text-[#9a9891] mt-0.5">
+                    20,000+ Subscribers · 6M+ Views · 2,000+ Students Mentored
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-xl font-bold text-white">dms ai edu tech</h3>
-                <p className="text-red-400 text-sm font-medium">20,000+ Subscribers · 6M+ Views</p>
+
+              <a
+                href="https://www.youtube.com/@dmsaiedutech"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-[#f4f3ef] bg-[#dc2626] hover:bg-[#ef4444] px-5 py-2.5 rounded-full transition-colors shrink-0 font-medium"
+              >
+                <span>Subscribe</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+            {/* Creator & Educator Highlights (Migrated from Experience) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="p-5 rounded-2xl bg-[#0b0b0e] border border-[#f4f3ef]/10">
+                <p className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#f43f5e] mb-1.5">
+                  Engineering Mentorship
+                </p>
+                <p className="text-[13.5px] text-[#9a9891] leading-relaxed">
+                  Mentored 2,000+ engineering students through academic guidance, technical education, and career-focused support.
+                </p>
+              </div>
+              <div className="p-5 rounded-2xl bg-[#0b0b0e] border border-[#f4f3ef]/10">
+                <p className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#f43f5e] mb-1.5">
+                  Community &amp; Video Reach
+                </p>
+                <p className="text-[13.5px] text-[#9a9891] leading-relaxed">
+                  Built and grew an engaged community across YouTube, generating 6M+ views delivering insights in AI, automation, and core engineering.
+                </p>
               </div>
             </div>
 
-            <p className="text-xs tracking-widest uppercase text-red-400 font-semibold mb-5">Content</p>
-            <h2 className="text-5xl md:text-6xl font-black tracking-tighter text-white leading-tight mb-6">
-              Demystifying AI for the{" "}
-              <span className="gradient-text">next generation.</span>
-            </h2>
-            <p className="text-base text-white/50 font-light leading-relaxed mb-10">
-              I produce high-impact educational content simplifying complex machine learning frameworks, delivering technology insights, and helping students break into AI automation and product building.
-            </p>
-
-            <a
-              href="https://www.youtube.com/@dmsaiedutech"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-7 py-3.5 bg-red-600 rounded-full text-sm font-semibold text-white hover:bg-red-500 transition-colors shadow-[0_0_25px_rgba(220,38,38,0.3)]"
-            >
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
-              </svg>
-              Subscribe on YouTube
-            </a>
-          </motion.div>
-
-          {/* Right: Video Grid */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:w-[58%] grid grid-cols-1 sm:grid-cols-2 gap-4"
-          >
-            {/* Featured */}
-            <a
-              href={VIDEOS[0].link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sm:col-span-2 group relative rounded-2xl overflow-hidden block border border-white/8 hover:border-red-500/40 transition-all duration-300"
-            >
-              <div className="aspect-[16/9] relative">
-                <img
-                  src={VIDEOS[0].img}
-                  alt={VIDEOS[0].title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03] opacity-80 group-hover:opacity-100"
-                />
-                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-full bg-red-600/90 backdrop-blur-sm flex items-center justify-center shadow-xl scale-90 group-hover:scale-110 transition-transform duration-300">
-                    <Play className="w-6 h-6 text-white ml-1" fill="currentColor" />
-                  </div>
-                </div>
-                <div className="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-black/90 via-black/50 to-transparent">
-                  {VIDEOS[0].badge && (
-                    <span className="inline-block text-[10px] font-black tracking-widest uppercase bg-white text-black px-2.5 py-1 rounded-full mb-3">
-                      {VIDEOS[0].badge}
-                    </span>
-                  )}
-                  <h4 className="text-lg font-bold text-white line-clamp-1">{VIDEOS[0].title}</h4>
-                  <p className="text-sm text-white/50 mt-0.5">{VIDEOS[0].views}</p>
-                </div>
-              </div>
-            </a>
-
-            {/* Secondary videos */}
-            {VIDEOS.slice(1).map((v) => (
-              <a
-                key={v.id}
-                href={v.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative rounded-2xl overflow-hidden block border border-white/8 hover:border-red-500/40 transition-all duration-300"
-              >
-                <div className="aspect-[16/9] relative">
-                  <img
-                    src={v.img}
-                    alt={v.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04] opacity-70 group-hover:opacity-100"
-                  />
-                  <div className="absolute inset-0 bg-black/50 group-hover:bg-black/20 transition-colors duration-300" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-11 h-11 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:bg-red-600/90 transition-colors duration-300">
-                      <Play className="w-4 h-4 text-white ml-0.5" fill="currentColor" />
+            {/* Video Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {VIDEOS.map((v, i) => (
+                <motion.a
+                  key={v.id}
+                  href={v.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.08 }}
+                  className="group bg-[#0b0b0e] border border-[#f4f3ef]/10 hover:border-[#f43f5e]/45 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 no-underline"
+                >
+                  <div className="aspect-video w-full bg-[#111116] relative overflow-hidden">
+                    <img
+                      src={v.img}
+                      alt={v.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                    />
+                    <div className="absolute inset-0 bg-black/35 flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-full bg-[#050506]/80 border border-[#f4f3ef]/20 flex items-center justify-center group-hover:bg-[#f43f5e] group-hover:text-white transition-colors">
+                        <Play className="w-4 h-4 ml-0.5" fill="currentColor" />
+                      </div>
                     </div>
+                    {v.badge && (
+                      <span className="absolute top-3 left-3 font-mono-tech text-[9px] uppercase tracking-wider bg-[#dc2626] text-white px-2.5 py-0.5 rounded-full">
+                        {v.badge}
+                      </span>
+                    )}
                   </div>
-                  <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 via-black/50 to-transparent">
-                    <h4 className="text-sm font-bold text-white line-clamp-2">{v.title}</h4>
-                    <p className="text-xs text-white/40 mt-0.5">{v.views}</p>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </motion.div>
-        </div>
 
-        <div className="mt-14 flex justify-center">
-          <a
-            href="https://www.youtube.com/@dmsaiedutech/videos"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center px-7 py-3 rounded-full border border-white/10 bg-white/5 text-sm font-semibold text-white hover:bg-white/10 hover:border-white/20 transition-all duration-300"
-          >
-            View More Videos
-          </a>
+                  <div className="p-4 flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <h4 className="font-display text-[15px] font-bold text-[#f4f3ef] group-hover:text-[#f43f5e] truncate transition-colors">
+                        {v.title}
+                      </h4>
+                      <p className="font-mono-tech text-[11px] text-[#9a9891] mt-0.5">
+                        {v.views}
+                      </p>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-[#9a9891] group-hover:text-[#f4f3ef] shrink-0 transition-colors" />
+                  </div>
+                </motion.a>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
