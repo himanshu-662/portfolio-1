@@ -1,6 +1,4 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Mail, Phone, MapPin, ArrowUpRight, Copy, Check } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 
 const CONTACTS = [
@@ -16,27 +14,7 @@ const SOCIALS = [
 ];
 
 export default function Contact() {
-  const [copied, setCopied] = useState(false);
   const email = "molkapurihimanshu@gmail.com";
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2400);
-  };
-
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (
-        e.key.toLowerCase() === "c" &&
-        !["input", "textarea"].includes(document.activeElement?.tagName.toLowerCase())
-      ) {
-        handleCopyEmail();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
 
   return (
     <section
@@ -61,48 +39,9 @@ export default function Contact() {
             <h3 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#f4f3ef] leading-[1.08] max-w-2xl">
               Let&apos;s work <span className="gradient-text">together.</span>
             </h3>
-            <p className="text-[15px] sm:text-base text-[#9a9891] mt-4 max-w-xl leading-relaxed">
-              Open to AI/ML Engineering, Agentic Systems, and Full-Stack Product roles. Reach out directly or press <kbd className="font-mono-tech text-[11px] px-1.5 py-0.5 bg-[#111116] border border-[#f4f3ef]/15 rounded text-[#34d399]">C</kbd> to copy my email.
+            <p className="text-[15px] sm:text-base text-[#9a9891] mt-4 mb-8 max-w-xl leading-relaxed">
+              Open to AI/ML Engineering, Agentic Systems, and Full-Stack Product roles. Reach out directly via email, phone, or socials below.
             </p>
-
-            {/* Interactive Email Copy Pill */}
-            <div className="my-8 relative inline-block max-w-full">
-              <button
-                onClick={handleCopyEmail}
-                className="group inline-flex items-center gap-2.5 sm:gap-3 font-mono-tech text-[11px] sm:text-[12px] text-[#f4f3ef] bg-[#0b0b0e] border border-[#f4f3ef]/15 hover:border-[#34d399]/60 px-4 sm:px-5 py-3 rounded-full transition-all cursor-pointer max-w-full"
-              >
-                {copied ? (
-                  <Check className="w-4 h-4 text-[#34d399] shrink-0" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5 text-[#38bdf8] shrink-0" />
-                )}
-                <span className="truncate">
-                  <span className="hidden sm:inline">
-                    Press{" "}
-                    <kbd className="px-1.5 py-0.5 text-[11px] bg-[#111116] border border-[#f4f3ef]/15 rounded text-[#34d399] font-semibold">
-                      C
-                    </kbd>{" "}
-                    to copy{" "}
-                  </span>
-                  <span className="sm:hidden">Tap to copy </span>
-                  {email}
-                </span>
-              </button>
-
-              <AnimatePresence>
-                {copied && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 6, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.95 }}
-                    transition={{ duration: 0.2 }}
-                    className="absolute left-1/2 -translate-x-1/2 -top-10 bg-[#f4f3ef] text-[#050506] font-mono-tech text-[11px] font-semibold px-3 py-1.5 rounded-lg shadow-xl pointer-events-none whitespace-nowrap z-30"
-                  >
-                    Copied to clipboard!
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
 
             {/* Direct Contact Pills */}
             <div className="flex flex-wrap gap-2.5 mb-10">

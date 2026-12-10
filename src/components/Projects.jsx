@@ -31,6 +31,7 @@ const PROJECTS = [
     description:
       "Multi-tenant SaaS for gaming zones with branded /z/[slug] storefronts, PS5/PC/VR station booking, tournaments, RBAC, PostgreSQL RLS, and revenue analytics.",
     tech: ["Next.js 16", "TypeScript", "Supabase", "PostgreSQL RLS", "Three.js"],
+    img: BASE_URL + "gameslot.png",
     liveUrl: "https://gamezone-phi-kohl.vercel.app",
     githubUrl: "https://github.com/himanshu-662/game_zone",
     domainLabel: "gamezone-phi-kohl.vercel.app",
@@ -45,6 +46,7 @@ const PROJECTS = [
     description:
       "Study-abroad advisory and RAG platform built with stateful LangGraph workflows, ChromaDB vector retrieval, and a FastAPI + React 19 interface.",
     tech: ["FastAPI", "React 19", "LangGraph", "ChromaDB", "Tailwind v4"],
+    img: BASE_URL + "margam-chatbot.png",
     liveUrl: "https://margam-ai-chatbot.vercel.app",
     githubUrl: "https://github.com/himanshu-662/Margam-AI-Chatbot",
     domainLabel: "margam-ai-chatbot.vercel.app",
@@ -59,6 +61,7 @@ const PROJECTS = [
     description:
       "Browser-based creative studio that converts photos, videos, and webcam feeds into interactive, cursor-tracking ASCII portraits at 60 FPS using WebGPU and WebGL2.",
     tech: ["TypeScript", "WebGPU", "WebGL2", "Canvas 2D", "Sobel Edge"],
+    img: BASE_URL + "glyphora.png",
     liveUrl: "https://glyphora-frontend.vercel.app",
     githubUrl: "https://github.com/himanshu-662/Glyphora",
     domainLabel: "glyphora-frontend.vercel.app",
@@ -87,6 +90,7 @@ const PROJECTS = [
     description:
       "Mobile accessories storefront with category and device filtering, interactive finish swatches, quick-view specs, and slide-over checkout.",
     tech: ["TypeScript", "React", "Tailwind CSS", "E-Commerce UI"],
+    img: BASE_URL + "7primee.png",
     liveUrl: "https://7primeestore.vercel.app",
     githubUrl: "https://github.com/himanshu-662/7_primee_store",
     domainLabel: "7primeestore.vercel.app",
@@ -101,9 +105,10 @@ const PROJECTS = [
     description:
       "Full-stack task management and team collaboration app built with FastAPI and MongoDB Atlas.",
     tech: ["FastAPI", "MongoDB Atlas", "JavaScript", "Vercel"],
-    liveUrl: "https://task-manager-2-murex.vercel.app",
+    img: BASE_URL + "taskmanager.png",
+    liveUrl: "https://task-manager-2-sigma.vercel.app/",
     githubUrl: "https://github.com/himanshu-662/Task-Manager-2",
-    domainLabel: "task-manager-2-murex.vercel.app",
+    domainLabel: "task-manager-2-sigma.vercel.app",
     accent: "from-[#60a5fa]/20 via-transparent to-transparent",
   },
   {
@@ -128,6 +133,7 @@ const PROJECTS = [
     description:
       "Open-source platform for first-principles AI and data engineering, combining transparent ML pipelines, grounded RAG, and Socratic AI tutoring.",
     tech: ["Python", "Grounded RAG", "ML Pipelines", "Socratic AI"],
+    img: BASE_URL + "techmentor.png",
     liveUrl: "https://github.com/himanshu-662/TechMentor",
     githubUrl: "https://github.com/himanshu-662/TechMentor",
     domainLabel: "github.com/himanshu-662/TechMentor",
@@ -159,20 +165,6 @@ const PROJECTS = [
     img: BASE_URL + "Margam-Wensite.png",
     liveUrl: "https://cyan-beaver-592842.hostingersite.com/",
     domainLabel: "margam-funnel",
-  },
-  {
-    id: "restaurant",
-    title: "Restaurant Landing Platform",
-    category: "CREATIVE & WEB",
-    year: "2026",
-    featured: false,
-    description:
-      "Responsive restaurant landing page built with Tailwind CSS and mobile-first layouts.",
-    tech: ["HTML5", "Tailwind CSS", "JavaScript"],
-    liveUrl: "https://himanshu-662.github.io/restaurant-landing/",
-    githubUrl: "https://github.com/himanshu-662/restaurant-landing",
-    domainLabel: "himanshu-662.github.io/restaurant-landing",
-    accent: "from-[#e5a93c]/15 via-transparent to-transparent",
   },
 ];
 
@@ -259,8 +251,20 @@ export default function Projects() {
                     />
 
                     <div className="relative z-10">
+                      {/* Hero Cover Screenshot */}
+                      {project.img && (
+                        <div className="aspect-[16/9] w-full rounded-xl overflow-hidden border border-[#f4f3ef]/10 bg-[#111116] mb-5">
+                          <img
+                            src={project.img}
+                            alt={project.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover object-top opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-500"
+                          />
+                        </div>
+                      )}
+
                       {/* Top Status & Domain Bar */}
-                      <div className="flex items-center justify-between gap-3 mb-6">
+                      <div className="flex items-center justify-between gap-3 mb-4">
                         <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-wider text-[#34d399] bg-[#34d399]/10 border border-[#34d399]/25 px-2.5 py-1 rounded-full">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#34d399] animate-pulse" />
                           Live Production
