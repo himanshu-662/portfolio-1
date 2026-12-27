@@ -53,6 +53,21 @@ const PROJECTS = [
     accent: "from-[#34d399]/20 via-[#34d399]/5 to-transparent",
   },
   {
+    id: "emotion-reco",
+    title: "EmotionReco — Multimodal Emotion AI",
+    category: "AI & AGENTS",
+    year: "2026",
+    featured: false,
+    description:
+      "Multimodal emotion check-in and virtual assistant built with Django 4.2, fusing facial expressions (ViT) and vocal tone (wav2vec2) for emotion-aware recommendations and chat.",
+    tech: ["Django 4.2", "ViT", "wav2vec2", "OpenCV", "Gemini"],
+    img: BASE_URL + "emotion-reco.png",
+    liveUrl: "https://emotionrecommendationsystem.vercel.app/",
+    githubUrl: "https://github.com/himanshu-662/Enhancement_of_Virtual_Assistants_Through_Multimodal_AI_for_Emotion",
+    domainLabel: "emotionrecommendationsystem.vercel.app",
+    accent: "from-[#818cf8]/20 via-transparent to-transparent",
+  },
+  {
     id: "glyphora",
     title: "Glyphora",
     category: "CREATIVE & WEB",
@@ -66,6 +81,21 @@ const PROJECTS = [
     githubUrl: "https://github.com/himanshu-662/Glyphora",
     domainLabel: "glyphora-frontend.vercel.app",
     accent: "from-[#f4f3ef]/15 via-[#f4f3ef]/5 to-transparent",
+  },
+  {
+    id: "internal-chatbot",
+    title: "Enterprise RBAC Knowledge Chatbot",
+    category: "AI & AGENTS",
+    year: "2026",
+    featured: false,
+    description:
+      "Multi-stage internal RAG system enforcing strict Role-Based Access Control (RBAC) at the retrieval layer with hybrid search, FlashRank reranking, ChromaDB, and Gemini.",
+    tech: ["Python", "LangChain", "ChromaDB", "FlashRank", "RBAC RAG"],
+    img: BASE_URL + "internal-chatbot.png",
+    liveUrl: "https://chatbotforinternalteam-red.vercel.app/",
+    githubUrl: "https://github.com/himanshu-662/Chatbot_for_Internal_Team",
+    domainLabel: "chatbotforinternalteam-red.vercel.app",
+    accent: "from-[#34d399]/18 via-transparent to-transparent",
   },
   {
     id: "dms-hrms",
