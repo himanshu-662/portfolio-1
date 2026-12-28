@@ -1,32 +1,99 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Play, ArrowUpRight } from "lucide-react";
+import { Play, ArrowUpRight, Globe, Radio } from "lucide-react";
 
-const VIDEOS = [
+const CHANNEL_ID = "UCBJZPHSyqkOIhB7LEJFxq2w";
+const RSS_ENDPOINT = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(
+  `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`
+)}`;
+const BASE_URL = import.meta.env.BASE_URL;
+
+const FALLBACK_VIDEOS = [
   {
-    id: 1,
+    id: "MXrTlfnkAYs",
     title: "How to pass BEE",
     img: "https://img.youtube.com/vi/MXrTlfnkAYs/maxresdefault.jpg",
     link: "https://youtu.be/MXrTlfnkAYs",
-    views: "117K views",
+    meta: "117K views",
     badge: "Top Video",
   },
   {
-    id: 2,
+    id: "jqOsLqwQEJ4",
     title: "How to pass JAVA",
     img: "https://i9.ytimg.com/vi/jqOsLqwQEJ4/mqdefault.jpg?v=65cc8289&sqp=COCdttUG&rs=AOn4CLA3D9W6HKY3zhIjVWftFtjkGKWKVg",
     link: "https://youtu.be/jqOsLqwQEJ4",
-    views: "110K views",
+    meta: "110K views",
   },
   {
-    id: 3,
+    id: "y98tsEkPlq4",
     title: "How to pass EDC",
     img: "https://img.youtube.com/vi/y98tsEkPlq4/maxresdefault.jpg",
     link: "https://youtu.be/y98tsEkPlq4",
-    views: "100K views",
+    meta: "100K views",
   },
 ];
 
+function extractVideoId(item) {
+  const link = item?.link || "";
+  const match = link.match(/[?&]v=([^&]+)/);
+  if (match?.[1]) return match[1];
+  const guid = item?.guid || "";
+  const parts = guid.split(":");
+  return parts[parts.length - 1] || "";
+}
+
+function formatPublishedDate(dateStr) {
+  if (!dateStr) return "Recent upload";
+  const parsed = new Date(dateStr.replace(" ", "T") + "Z");
+  if (Number.isNaN(parsed.getTime())) return "Recent upload";
+  return parsed.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
 export default function YoutubeHighlight() {
+  const [videos, setVideos] = useState(FALLBACK_VIDEOS);
+  const [isLive, setIsLive] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    const fetchLiveVideos = async () => {
+      try {
+        const res = await fetch(RSS_ENDPOINT);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data?.status !== "ok" || !Array.isArray(data.items) || data.items.length === 0) {
+          return;
+        }
+        const liveItems = data.items.slice(0, 3).map((item, idx) => {
+          const vid = extractVideoId(item);
+          return {
+            id: vid || String(idx),
+            title: item.title,
+            img: vid
+              ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`
+              : item.thumbnail,
+            link: item.link,
+            meta: formatPublishedDate(item.pubDate),
+            badge: idx === 0 ? "Latest" : undefined,
+          };
+        });
+        if (active && liveItems.length > 0) {
+          setVideos(liveItems);
+          setIsLive(true);
+        }
+      } catch {
+        // Keep fallback videos on network/CORS failure
+      }
+    };
+    fetchLiveVideos();
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <section
       id="youtube"
@@ -50,11 +117,61 @@ export default function YoutubeHighlight() {
               <p className="font-mono-tech text-[11px] text-[#f43f5e] mt-4 uppercase tracking-wider">
                 Content Creator &amp; Educator · Sep 2023 – Present
               </p>
+              {isLive && (
+                <div className="mt-4 inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-wider text-[#34d399] bg-[#34d399]/10 border border-[#34d399]/25 px-2.5 py-1 rounded-full">
+                  <Radio className="w-3 h-3 animate-pulse" />
+                  <span>Live YouTube Feed</span>
+                </div>
+              )}
             </div>
           </div>
 
           {/* Right Content Column */}
           <div className="lg:col-span-9 space-y-8">
+            {/* DMS AI EduTech Official Website Card (Priority) */}
+            <div className="bg-[#0b0b0e] border border-[#38bdf8]/30 hover:border-[#38bdf8]/60 rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 transition-colors">
+              <div className="md:col-span-5 bg-[#111116] border-b md:border-b-0 md:border-r border-[#f4f3ef]/8 relative overflow-hidden min-h-[190px]">
+                <img
+                  src={`${BASE_URL}dmsaiedu.png`}
+                  alt="DMS AI EduTech Website"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="md:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-wider text-[#34d399] bg-[#34d399]/10 border border-[#34d399]/25 px-2.5 py-0.5 rounded-full">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#34d399]" />
+                      Priority Platform
+                    </span>
+                    <span className="font-mono-tech text-[11px] text-[#9a9891]">
+                      dmsaiedu.tech
+                    </span>
+                  </div>
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-[#f4f3ef] tracking-tight mb-2">
+                    DMS AI EduTech Website
+                  </h3>
+                  <p className="text-[13.5px] text-[#9a9891] leading-relaxed">
+                    Structured engineering roadmaps, exam preparation guides, AI tutorials, and student mentorship resources.
+                  </p>
+                </div>
+
+                <div>
+                  <a
+                    href="https://www.dmsaiedu.tech"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-[#050506] bg-gradient-to-r from-[#818cf8] to-[#38bdf8] hover:opacity-90 px-4 py-2 rounded-full font-semibold transition-opacity"
+                  >
+                    <Globe className="w-3.5 h-3.5" />
+                    <span>Visit dmsaiedu.tech</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+            </div>
+
             {/* Channel Banner */}
             <div className="p-5 sm:p-6 bg-[#0b0b0e] border border-[#f4f3ef]/12 rounded-2xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div className="flex items-center gap-4">
@@ -79,7 +196,7 @@ export default function YoutubeHighlight() {
               </div>
 
               <a
-                href="https://www.youtube.com/@dmsaiedutech"
+                href={`https://www.youtube.com/channel/${CHANNEL_ID}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-[#f4f3ef] bg-[#dc2626] hover:bg-[#ef4444] px-5 py-2.5 rounded-full transition-colors shrink-0 font-medium"
@@ -89,7 +206,7 @@ export default function YoutubeHighlight() {
               </a>
             </div>
 
-            {/* Creator & Educator Highlights (Migrated from Experience) */}
+            {/* Creator & Educator Highlights */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-5 rounded-2xl bg-[#0b0b0e] border border-[#f4f3ef]/10">
                 <p className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#f43f5e] mb-1.5">
@@ -109,9 +226,9 @@ export default function YoutubeHighlight() {
               </div>
             </div>
 
-            {/* Video Grid */}
+            {/* Live Video Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {VIDEOS.map((v, i) => (
+              {videos.map((v, i) => (
                 <motion.a
                   key={v.id}
                   href={v.link}
@@ -148,7 +265,7 @@ export default function YoutubeHighlight() {
                         {v.title}
                       </h4>
                       <p className="font-mono-tech text-[11px] text-[#9a9891] mt-0.5">
-                        {v.views}
+                        {v.meta}
                       </p>
                     </div>
                     <ArrowUpRight className="w-4 h-4 text-[#9a9891] group-hover:text-[#f4f3ef] shrink-0 transition-colors" />

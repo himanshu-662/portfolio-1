@@ -23,6 +23,21 @@ const BASE_URL = import.meta.env.BASE_URL;
 
 const PROJECTS = [
   {
+    id: "dmsaiedu",
+    title: "DMS AI EduTech Platform",
+    category: "CREATIVE & WEB",
+    year: "2026",
+    featured: true,
+    prioritySpan: true,
+    description:
+      "Flagship AI & engineering education platform delivering structured roadmaps, placement blueprints, AI tool directories, and mentorship to 2,000+ students.",
+    tech: ["React", "AI Roadmaps", "B.Tech Guides", "EdTech"],
+    img: BASE_URL + "dmsaiedu.png",
+    liveUrl: "https://www.dmsaiedu.tech",
+    domainLabel: "dmsaiedu.tech",
+    accent: "from-[#f43f5e]/20 via-[#38bdf8]/10 to-transparent",
+  },
+  {
     id: "gameslot",
     title: "GameSlot",
     category: "FULL-STACK SAAS",
@@ -171,19 +186,6 @@ const PROJECTS = [
     isRepoOnly: true,
   },
   {
-    id: "dmsaiedu",
-    title: "DMS AI EduTech Platform",
-    category: "CREATIVE & WEB",
-    year: "2025",
-    featured: false,
-    description:
-      "Educational web platform delivering structured engineering roadmaps, academic resources, and technical mentorship to 2,000+ students.",
-    tech: ["JavaScript", "HTML5", "CSS3", "EdTech"],
-    img: BASE_URL + "dmsaiedu.png",
-    liveUrl: "https://www.dmsaiedu.tech",
-    domainLabel: "dmsaiedu.tech",
-  },
-  {
     id: "study-funnel",
     title: "Study Abroad Acquisition Funnel",
     category: "CREATIVE & WEB",
@@ -274,7 +276,9 @@ export default function Projects() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: idx * 0.08 }}
-                    className="group relative bg-[#0b0b0e] border border-[#f4f3ef]/12 hover:border-[#38bdf8]/50 rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 overflow-hidden"
+                    className={`group relative bg-[#0b0b0e] border border-[#f4f3ef]/12 hover:border-[#38bdf8]/50 rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 overflow-hidden ${
+                      project.prioritySpan ? "md:col-span-2" : ""
+                    }`}
                   >
                     <div
                       className={`absolute inset-0 bg-gradient-to-br ${project.accent} opacity-60 pointer-events-none`}
